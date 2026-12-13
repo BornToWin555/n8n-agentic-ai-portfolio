@@ -19,6 +19,8 @@ A chat-based RAG agent in n8n: answers questions grounded in whatever was ingest
 
 ![RAG Retrieval Chat Agent workflow canvas in n8n](./assets/workflow-screenshot.png)
 
+**🎬 [Watch it execute node-by-node →](./assets/execution-demo.mp4)**
+
 ## What it does
 
 [**RAG Chat - Supabase Retrieval Agent (Gemini) - Part 2**](./workflows/RAG%20Chat%20-%20Supabase%20Retrieval%20Agent%20%28Gemini%29%20-%20Part%202.json)
