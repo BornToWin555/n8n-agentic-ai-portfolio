@@ -21,7 +21,6 @@ The screenshot shows a live test run: the Assistant was asked about skills in a 
 
 ## What it does
 
-- [**n8n - RAG - PineCone Assistant Based**](./workflows/n8n%20-%20RAG%20-%20PineCone%20Assistant%20Based.json) — development version
 - [**n8n - RAG - PineCone Assistant Based (Prod)**](./workflows/n8n%20-%20RAG%20-%20PineCone%20Assistant%20Based%20%28Prod%29.json) — production endpoint variant
 
 **Pipeline:** `When chat message received` → `HTTP Request` (POST to the Pinecone Assistant's chat endpoint) → `Edit Fields` (reshape the response) → `Chat` (send the reply back to the user).
@@ -30,7 +29,7 @@ The screenshot shows a live test run: the Assistant was asked about skills in a 
 
 1. **Create a Pinecone Assistant** in your Pinecone project and upload the documents you want it to answer from.
 2. Note the Assistant's chat endpoint URL and API key.
-3. **Import** the dev or Prod workflow file from [`workflows/`](./workflows/) into n8n.
+3. **Import** [`n8n - RAG - PineCone Assistant Based (Prod).json`](./workflows/n8n%20-%20RAG%20-%20PineCone%20Assistant%20Based%20%28Prod%29.json) into n8n.
 4. In the `HTTP Request` node, set the URL to your Assistant's endpoint and attach your Pinecone API key as the auth header.
 5. Open the **Chat** panel in n8n and ask a question — the message is forwarded to the Assistant, which retrieves and generates the answer, and the response is relayed back in the n8n chat.
 
