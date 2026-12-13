@@ -2,6 +2,12 @@
 
 Links use GitHub's blob view so the video/screenshot preview renders inline when LinkedIn unfurls the link.
 
+### Quick links (for your own reference — GitHub renders these, LinkedIn won't)
+- 📁 [Full portfolio](https://github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio)
+- 1️⃣ [RAG Ingestion to Supabase (Gemini)](https://github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio/2026-12-13%20-%20RAG%20Ingestion%20to%20Supabase%20%28Gemini%29)
+- 2️⃣ [RAG Retrieval Chat Agent (Supabase + Gemini)](https://github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio/2026-12-13%20-%20RAG%20Retrieval%20Chat%20Agent%20%28Supabase%20%2B%20Gemini%29)
+- 3️⃣ [RAG Pinecone Assistant Chat](https://github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio/2026-12-13%20-%20RAG%20Pinecone%20Assistant%20Chat)
+
 ---
 
 ## Post 1 of 3 — RAG Ingestion to Supabase (Gemini)
@@ -20,7 +26,7 @@ The techno-functional lens that mattered here:
 
 This is post 1 of a 3-part build: Ingest → Retrieve → Compare (self-managed vs. managed vector search). Full workflow JSON (import-ready), a node-by-node execution replay, and the write-up are on GitHub.
 
-🔗 github.com/BornToWin555/claude-work/tree/main/n8n-agentic-ai-portfolio/2026-12-13 - RAG Ingestion to Supabase (Gemini)
+🔗 github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio/2026-12-13 - RAG Ingestion to Supabase (Gemini)
 
 #AgenticAI #RAG #AIProductManagement #n8n #GenerativeAI
 ```
@@ -44,7 +50,7 @@ A few things worth calling out for anyone evaluating a RAG design for production
 
 Import-ready workflow JSON + execution replay + write-up on GitHub.
 
-🔗 github.com/BornToWin555/claude-work/tree/main/n8n-agentic-ai-portfolio/2026-12-13 - RAG Retrieval Chat Agent (Supabase + Gemini)
+🔗 github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio/2026-12-13 - RAG Retrieval Chat Agent (Supabase + Gemini)
 
 #AgenticAI #RAG #VectorDatabase #AIProductManagement #GenerativeAI
 ```
@@ -72,8 +78,8 @@ Neither is "right" — it's a classic platform decision: control and defensibili
 
 Full workflow JSON, execution replay, and write-up (all 3 parts) on GitHub.
 
-🔗 github.com/BornToWin555/claude-work/tree/main/n8n-agentic-ai-portfolio/2026-12-13 - RAG Pinecone Assistant Chat
-🔗 Full portfolio: github.com/BornToWin555/claude-work/tree/main/n8n-agentic-ai-portfolio
+🔗 github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio/2026-12-13 - RAG Pinecone Assistant Chat
+🔗 Full portfolio: github.com/BornToWin555/n8n-agentic-ai-portfolio/tree/main/n8n-agentic-ai-portfolio
 
 #AgenticAI #RAG #AIProductManagement #Pinecone #GenerativeAI
 ```
