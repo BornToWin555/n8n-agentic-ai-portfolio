@@ -19,7 +19,8 @@ A lightweight chat workflow that hands off retrieval and generation entirely to 
 
 The screenshot shows a live test run: the Assistant was asked about skills in a reference document and answered from content it already has indexed (in this test, a resume/profile document) — demonstrating retrieval + generation happening entirely on Pinecone's side.
 
-**🎬 [Watch it execute node-by-node →](./assets/execution-demo.mp4)**
+**🎬 [Watch it execute node-by-node (animated walkthrough) →](./assets/execution-demo.mp4)**
+**📹 [Watch the actual live run (screen recording) →](./assets/screen-recording.mp4)**
 
 ## What it does
 

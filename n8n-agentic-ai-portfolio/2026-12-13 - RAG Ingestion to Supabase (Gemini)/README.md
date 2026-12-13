@@ -19,7 +19,8 @@ An n8n pipeline that pulls source documents, chunks them, embeds the chunks with
 
 ![RAG Ingestion workflow canvas in n8n](./assets/workflow-screenshot.png)
 
-**🎬 [Watch it execute node-by-node →](./assets/execution-demo.mp4)**
+**🎬 [Watch it execute node-by-node (animated walkthrough) →](./assets/execution-demo.mp4)**
+**📹 [Watch the actual live run (screen recording) →](./assets/screen-recording.mp4)**
 
 ## What it does
 
