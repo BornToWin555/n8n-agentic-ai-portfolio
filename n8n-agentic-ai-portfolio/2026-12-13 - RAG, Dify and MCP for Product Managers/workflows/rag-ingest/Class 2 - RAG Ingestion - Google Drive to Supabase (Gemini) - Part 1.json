@@ -1,0 +1,346 @@
+{
+  "name": "RAG Ingestion - Google Drive to Supabase (Gemini) - Part 1",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "21f1e7af-7bc4-496b-b844-fc1d74b05adb",
+      "name": "Manual Trigger - Run Ingestion",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "a60f93fd-e0b4-40c4-b6e9-034298516cc3",
+      "name": "Download File",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        96,
+        -64
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Ysok5CS4fxtbOAIL",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Carry forward the extracted PDF text AND file metadata\nconst items = $input.all();\nreturn items.map(item => {\n  return {\n    json: {\n      text: item.json.text || '',  // <-- the actual extracted PDF content\n      file_name: $('Download File').first().json.name || 'unknown',\n      file_id: $('Download File').first().json.id || '',\n      mime_type: $('Download File').first().json.mimeType || '',\n      ingested_at: new Date().toISOString()\n    }\n  };\n});"
+      },
+      "id": "10f96690-1612-4878-8d94-f423cccc7d6d",
+      "name": "Attach File Metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1a170d34-f8a6-461d-9419-002efa26e129",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "id": "4f022391-a2a5-49fb-96b2-bf99e8ca34f1",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-2"
+      },
+      "id": "5f018f54-ca49-4ee6-ba34-0292c8e9e8c8",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        688,
+        176
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jtN9gxbrtUwZdD78",
+          "name": "Google Gemini(PaLM) Api account 139"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "a9723619-5dae-4143-bb52-891a7170b2b9",
+      "name": "Supabase Vector Store - Insert",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        -64
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "X5NdmJUD1UAIe2nW",
+          "name": "Supabase account 8"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn [{ json: { status: 'Ingestion complete', files_processed: items.length, completed_at: new Date().toISOString() } }];"
+      },
+      "id": "81a2c97f-eb8b-494f-b8f9-bca5aed33c32",
+      "name": "Summarize Ingestion Run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1OoiOPJGHnVZh7ZjoHxhnOtiiynMRIxl6",
+            "mode": "list",
+            "cachedResultName": "RAG Files",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1OoiOPJGHnVZh7ZjoHxhnOtiiynMRIxl6"
+          }
+        },
+        "options": {}
+      },
+      "id": "7f08ed72-064a-445c-a6c6-003b8d7c19fa",
+      "name": "List Files in Drive Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -384,
+        -64
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Ysok5CS4fxtbOAIL",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "filter-folders-out",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "Arun CV.pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "32746d2e-75bc-465f-9740-ea6d267c2702",
+      "name": "Filter Out Folders",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -144,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        -64
+      ],
+      "id": "c936e064-0f94-406b-8e3b-8c64fd65f4cb",
+      "name": "Extract from File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger - Run Ingestion": {
+      "main": [
+        [
+          {
+            "node": "List Files in Drive Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach File Metadata": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store - Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store - Insert",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store - Insert",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store - Insert": {
+      "main": [
+        [
+          {
+            "node": "Summarize Ingestion Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Files in Drive Folder": {
+      "main": [
+        [
+          {
+            "node": "Filter Out Folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Out Folders": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Attach File Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5accf9af-cdad-495c-8b2d-43b011daad7b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0db25aff814d9d346b0e6d897946122cfc12e064b6e58ff53ffd8c9cc948ff20"
+  },
+  "nodeGroups": [],
+  "id": "sa5Xcd0EcG50BflW",
+  "tags": []
+}

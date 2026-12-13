@@ -1,0 +1,145 @@
+{
+  "name": "n8n - RAG - PineCone Assistant Based (Prod)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "id": "0e0ed1e2-3e28-4b45-9d43-ffa915fc3672",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        32
+      ],
+      "webhookId": "7313e78c-11c0-4ea7-ba91-9c17039de901"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://prod-1-data.ke.pinecone.io/assistant/chat/n8ntesting",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Api-Key",
+              "value": "pcsk_3JFzWG_MZb9jeS3J76GC4B5gwZLdG6CGw9xYaDvjoj4iuc5Y2uNc9RFu6bCTxeX9E2Hsuh"
+            },
+            {
+              "name": "X-Pinecone-Api-Version",
+              "value": "2025-10"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.chatInput }}\"\n    }\n  ],\n  \"stream\": false,\n  \"model\": \"gpt-4o\"\n} ",
+        "options": {}
+      },
+      "id": "15f0fbb5-c4f8-41f9-a1ba-3364f0029271",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d2832501-e0a0-4983-8e77-bfde6115721d",
+              "name": "output",
+              "value": "={{ $json.message.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4283686e-56f5-4ea8-a179-00db535cf1c8",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        432,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "id": "f8e47d67-148e-45d9-8f55-f4b7fad97dde",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        656,
+        32
+      ],
+      "webhookId": "914cdc9a-d97c-402b-a21a-f84d9f1bef3c"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "66691450-d38f-4c8a-9b67-f24ecced6299",
+  "meta": {
+    "instanceId": "54c6ea3267006ffe90cced6df73593309575a8bf4f60efe4ba327d5801f85add"
+  },
+  "nodeGroups": [],
+  "id": "zWrNv5eyW0lD1yex",
+  "tags": [
+    {
+      "updatedAt": "2026-12-13T18:01:30.299Z",
+      "createdAt": "2026-12-13T18:01:30.299Z",
+      "id": "9I3NwOa6CzPSlgFe",
+      "name": "Production"
+    }
+  ]
+}

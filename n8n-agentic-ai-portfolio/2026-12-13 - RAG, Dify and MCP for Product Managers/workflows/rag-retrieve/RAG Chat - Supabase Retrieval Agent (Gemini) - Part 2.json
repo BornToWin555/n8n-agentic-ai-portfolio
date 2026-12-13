@@ -1,0 +1,189 @@
+{
+  "name": "RAG Chat - Supabase Retrieval Agent (Gemini) - Part 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "824b2f3d-5257-4ac8-a63f-411608c48206",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f48fa8f2-691d-4512-9190-fd65cb4aecea"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "=You are a helpful assistant that answers questions using ONLY the information retrieved from the connected knowledge base tool.\n\nRules:\n- Always use the 'knowledge_base_search' tool to look up relevant information before answering.\n- If the retrieved documents don't contain enough information to answer confidently, say so clearly instead of guessing or using outside knowledge.\n- When you do answer from retrieved content, keep your answer clear, concise, and in plain language.\n- Where useful, mention which document/file the information came from (use the metadata available in the retrieved chunks)."
+        }
+      },
+      "id": "9fd49a30-c3b4-4141-82e4-a1bd25a8b111",
+      "name": "RAG Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.7-flash",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "621ca10c-1c42-4ba7-9149-9805af2e9d26",
+      "name": "Gemini Model - Agent",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        240
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vitdElhLrpTkRzvO",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "83a26806-aee5-480c-a906-b9def4d91b8b",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        480,
+        464
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vitdElhLrpTkRzvO",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Searches the ingested Google Drive document knowledge base for content relevant to the user's question. Use this whenever the user asks something that could be answered from the uploaded documents.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list"
+        },
+        "topK": 10,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "467a3197-025f-4f5a-808e-8d8a0303c0cc",
+      "name": "Supabase Vector Store - Retrieve",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        224
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "5jTGE1PKNPdMoamk",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "id": "7453a7e6-d118-4b38-95dc-fe6cc70d749f",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        384
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "RAG Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Model - Agent": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "RAG Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store - Retrieve",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store - Retrieve": {
+      "ai_tool": [
+        [
+          {
+            "node": "RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "RAG Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6e5e8714-4597-48e6-bdad-c89c42786168",
+  "meta": {
+    "instanceId": "54c6ea3267006ffe90cced6df73593309575a8bf4f60efe4ba327d5801f85add"
+  },
+  "nodeGroups": [],
+  "id": "T2az9ojXOwQHmVEr",
+  "tags": []
+}
