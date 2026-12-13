@@ -16,18 +16,16 @@ Hands-on practice projects built while learning to design agentic AI systems wit
 
 ## 📁 Repo structure
 
-Each practice project is a dated, self-contained folder:
+Every pipeline gets its **own standalone project folder** — each with its own README, workflow exports, and a screenshot of the canvas — so any one of them can be shared on its own (e.g. a single LinkedIn link) without pulling in the rest of the portfolio:
 
 ```
 n8n-agentic-ai-portfolio/
 └── YYYY-MM-DD - Project Title/
-    ├── README.md         — what the project does, the workflows in it, and setup notes
-    ├── workflows/        — the finished n8n workflow exports for this project
-    │   └── <sub-topic>/  — one subfolder per workflow/pipeline when a project has several
-    └── templates/        — earlier/baseline or reusable workflow exports kept as starting points
+    ├── README.md         — what it does, the workflow canvas screenshot, and how to use it
+    ├── workflows/        — the finished n8n workflow export(s) for this pipeline
+    ├── templates/         — earlier/baseline or reusable workflow export(s) kept as a starting point
+    └── assets/            — screenshot(s) of the workflow canvas / a live test run
 ```
-
-New projects follow the same pattern, so the repo reads as a chronological, browsable portfolio.
 
 > **To import a workflow:** open n8n → Workflows → Import from File → pick the `.json` from a project's `workflows/` folder.
 
@@ -41,8 +39,18 @@ New projects follow the same pattern, so the repo reads as a chronological, brow
 </tr>
 <tr>
   <td valign="top"><sub>2026-12-13</sub></td>
-  <td valign="top"><a href="./2026-12-13%20-%20RAG%2C%20Dify%20and%20MCP%20for%20Product%20Managers/README.md"><strong>RAG, Dify and MCP for Product Managers</strong></a></td>
-  <td valign="top">Document ingestion → Supabase vector store (Gemini embeddings) → retrieval chat agent, plus a parallel Pinecone-Assistant-based chat workflow</td>
+  <td valign="top"><a href="./2026-12-13%20-%20RAG%20Ingestion%20to%20Supabase%20%28Gemini%29/README.md"><strong>RAG Ingestion to Supabase (Gemini)</strong></a></td>
+  <td valign="top">Pulls documents from Google Drive / a direct source, chunks and embeds them with Gemini, and writes vectors into Supabase</td>
+</tr>
+<tr>
+  <td valign="top"><sub>2026-12-13</sub></td>
+  <td valign="top"><a href="./2026-12-13%20-%20RAG%20Retrieval%20Chat%20Agent%20%28Supabase%20%2B%20Gemini%29/README.md"><strong>RAG Retrieval Chat Agent (Supabase + Gemini)</strong></a></td>
+  <td valign="top">Chat agent that answers questions grounded in the ingested documents, via Supabase vector search + Gemini + conversation memory</td>
+</tr>
+<tr>
+  <td valign="top"><sub>2026-12-13</sub></td>
+  <td valign="top"><a href="./2026-12-13%20-%20RAG%20Pinecone%20Assistant%20Chat/README.md"><strong>RAG Pinecone Assistant Chat</strong></a></td>
+  <td valign="top">Minimal chat workflow that proxies to a pre-built Pinecone Assistant — retrieval and generation handled entirely on Pinecone's side</td>
 </tr>
 </table>
 
